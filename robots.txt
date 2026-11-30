@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://moyuziya.github.io/stacking-legends/sitemap.xml
