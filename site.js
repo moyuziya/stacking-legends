@@ -42,16 +42,54 @@
   function normalizeLang(raw) {
     if (!raw) return null;
     const s = String(raw).trim().toLowerCase().replace(/_/g, "-");
-    if (s === "zh-hant" || s === "zh-tw" || s === "zh-hk" || s === "zh-mo" || s.indexOf("hant") !== -1) {
-      return "zh-Hant";
-    }
-    if (s === "zh-hans" || s === "zh-cn" || s === "zh-sg" || s === "zh") {
+    if (!s) return null;
+    if (s === "hant" || s === "tw" || s === "hk" || s === "mo") return "zh-Hant";
+    if (s === "hans" || s === "cn" || s === "sg") return "zh-Hans";
+    if (s === "jp") return "ja";
+    if (s === "kr") return "ko";
+    if (s === "zh" || s.indexOf("zh-") === 0) {
+      const parts = s.split("-");
+      if (
+        parts.indexOf("hant") !== -1 ||
+        parts.indexOf("tw") !== -1 ||
+        parts.indexOf("hk") !== -1 ||
+        parts.indexOf("mo") !== -1
+      ) {
+        return "zh-Hant";
+      }
       return "zh-Hans";
     }
     if (s === "ja" || s.indexOf("ja-") === 0) return "ja";
     if (s === "ko" || s.indexOf("ko-") === 0) return "ko";
     if (s === "en" || s.indexOf("en-") === 0) return "en";
     return null;
+  }
+
+  function detectSystemLang() {
+    try {
+      const candidates = [];
+      if (Array.isArray(navigator.languages)) {
+        for (let i = 0; i < navigator.languages.length; i++) candidates.push(navigator.languages[i]);
+      }
+      if (navigator.language) candidates.push(navigator.language);
+      if (navigator.userLanguage) candidates.push(navigator.userLanguage);
+      for (let j = 0; j < candidates.length; j++) {
+        const hit = normalizeLang(candidates[j]);
+        if (hit) return hit;
+      }
+    } catch (_) {}
+    return "en";
+  }
+
+  function hasExplicitLangOverride() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (normalizeLang(params.get("lang"))) return true;
+    } catch (_) {}
+    try {
+      if (normalizeLang(localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_KEY))) return true;
+    } catch (_) {}
+    return false;
   }
 
   function detectInitialLang() {
@@ -66,15 +104,7 @@
       if (saved) return saved;
     } catch (_) {}
 
-    try {
-      const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
-      for (let i = 0; i < langs.length; i++) {
-        const hit = normalizeLang(langs[i]);
-        if (hit) return hit;
-      }
-    } catch (_) {}
-
-    return "en";
+    return detectSystemLang();
   }
 
   function t(key) {
@@ -239,6 +269,13 @@
   }
 
   function startTrack(index) {
+    // Mute any actively playing unmuted preview video so two audios never clash
+    document.querySelectorAll("video").forEach(function (v) {
+      if (!v.paused && !v.muted) {
+        try { v.muted = true; } catch (_) {}
+      }
+    });
+
     state.trackIndex = (index + I18N.AUDIO_TRACKS.length) % I18N.AUDIO_TRACKS.length;
     const track = I18N.AUDIO_TRACKS[state.trackIndex];
     const audio = ensureAudioEl();
@@ -606,6 +643,33 @@
       }
     });
 
+    // Localized gameplay preview video (zh-Hans/zh-Hant -> zh; en/ko/ja -> en)
+    document.querySelectorAll("video[data-src-en][data-src-zh]").forEach(function (vid) {
+      const nextSrc = meta.shotLang === "zh" ? vid.getAttribute("data-src-zh") : vid.getAttribute("data-src-en");
+      const nextPoster = meta.shotLang === "zh" ? vid.getAttribute("data-poster-zh") : vid.getAttribute("data-poster-en");
+      if (nextPoster && vid.getAttribute("poster") !== nextPoster) {
+        vid.setAttribute("poster", nextPoster);
+      }
+      if (nextSrc && vid.getAttribute("data-active-src") !== nextSrc) {
+        const srcEl = vid.querySelector("source");
+        if (srcEl) {
+          srcEl.setAttribute("src", nextSrc);
+        } else {
+          vid.setAttribute("src", nextSrc);
+        }
+        vid.setAttribute("data-active-src", nextSrc);
+        try { vid.load(); } catch (_) {}
+      }
+    });
+
+    // Regional App Store cross-promo URLs (e.g., Worthii CN when zh-Hans is active)
+    document.querySelectorAll("a[data-href-global][data-href-cn]").forEach(function (link) {
+      const targetHref = valid === "zh-Hans" ? link.getAttribute("data-href-cn") : link.getAttribute("data-href-global");
+      if (targetHref && link.getAttribute("href") !== targetHref) {
+        link.setAttribute("href", targetHref);
+      }
+    });
+
     // Update top-bar language trigger and radio checkmarks
     const langCodeEl = document.getElementById("lang-current-code");
     if (langCodeEl) langCodeEl.textContent = meta.short;
@@ -877,35 +941,140 @@
     els.forEach(function (el) { observer.observe(el); });
   }
 
+  /* ========================================================================
+     Gameplay Preview Video Audio Anti-Clash
+     ======================================================================== */
+  function initVideoPreview() {
+    const videos = Array.from(document.querySelectorAll("video"));
+    if (!videos.length) return;
+
+    videos.forEach(function (vid) {
+      vid.addEventListener("play", function () {
+        // Pause any sibling video on the same page
+        videos.forEach(function (other) {
+          if (other !== vid && !other.paused) {
+            try { other.pause(); } catch (_) {}
+          }
+        });
+        // If video starts playing with sound, pause background Frontier Gramophone
+        if (!vid.muted && vid.volume > 0) {
+          stopAudio();
+        }
+      });
+
+      vid.addEventListener("volumechange", function () {
+        // If user unmutes while video is playing, pause background Frontier Gramophone
+        if (!vid.paused && !vid.muted && vid.volume > 0) {
+          stopAudio();
+        }
+      });
+    });
+  }
+
+  /* ========================================================================
+     Unified Clipboard Copy & Brass Toast Feedback
+     ======================================================================== */
+  let toastTimer = null;
+
+  function showToast(message) {
+    if (!message) return;
+    let el = document.getElementById("site-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "site-toast";
+      el.className = "site-toast";
+      el.setAttribute("role", "status");
+      el.setAttribute("aria-live", "polite");
+      document.body.appendChild(el);
+    }
+    el.textContent = message;
+    el.classList.add("is-visible");
+    if (toastTimer) window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () {
+      el.classList.remove("is-visible");
+    }, 3000);
+  }
+
+  function copyToClipboard(text, onDone) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(onDone).catch(function () {
+        fallbackCopy(text, onDone);
+      });
+    } else {
+      fallbackCopy(text, onDone);
+    }
+  }
+
+  function fallbackCopy(text, onDone) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (_) {}
+    document.body.removeChild(ta);
+    if (typeof onDone === "function") onDone();
+  }
+
   function initCopyEmail() {
     const copyBtn = document.getElementById("copy-email-btn");
     const feedback = document.getElementById("copy-feedback");
-    if (!copyBtn) return;
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function () {
+        const email = copyBtn.getAttribute("data-email") || "moyuziya@163.com";
+        playSfx("brass");
+        copyToClipboard(email, function () {
+          const msg = t("sup.contact.copied");
+          if (feedback) {
+            feedback.textContent = msg;
+            window.setTimeout(function () {
+              feedback.textContent = "";
+            }, 3200);
+          }
+          showToast(msg);
+        });
+      });
+    }
 
-    copyBtn.addEventListener("click", function () {
-      const email = copyBtn.getAttribute("data-email") || "moyuziya@163.com";
-      playSfx("brass");
-      const showDone = function () {
-        if (!feedback) return;
-        feedback.textContent = t("sup.contact.copied");
-        window.setTimeout(function () {
-          feedback.textContent = "";
-        }, 3200);
-      };
+    // Generic 1-click copy chips & press kit copy buttons
+    document.querySelectorAll("[data-copy-text], [data-copy-target], [data-copy-bullets]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        let payload = "";
+        if (btn.hasAttribute("data-copy-text")) {
+          payload = btn.getAttribute("data-copy-text") || "";
+        } else if (btn.hasAttribute("data-copy-target")) {
+          const targetEl = document.getElementById(btn.getAttribute("data-copy-target"));
+          payload = targetEl ? targetEl.textContent.trim() : "";
+        } else if (btn.hasAttribute("data-copy-bullets")) {
+          const listEl = document.getElementById(btn.getAttribute("data-copy-bullets"));
+          if (listEl) {
+            payload = Array.from(listEl.querySelectorAll("li")).map(function (li) {
+              return "- " + li.textContent.trim();
+            }).join("\n");
+          }
+        }
+        if (!payload) return;
 
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(email).then(showDone).catch(showDone);
-      } else {
-        const ta = document.createElement("textarea");
-        ta.value = email;
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand("copy"); } catch (_) {}
-        document.body.removeChild(ta);
-        showDone();
-      }
+        playSfx("brass");
+        const msgKey = btn.getAttribute("data-copy-msg-key");
+        const feedbackId = btn.getAttribute("data-feedback-id");
+        copyToClipboard(payload, function () {
+          const msg = msgKey ? t(msgKey) : payload;
+          btn.classList.add("is-copied");
+          window.setTimeout(function () {
+            btn.classList.remove("is-copied");
+          }, 1800);
+          if (feedbackId) {
+            const fb = document.getElementById(feedbackId);
+            if (fb) {
+              fb.textContent = msg;
+              window.setTimeout(function () { fb.textContent = ""; }, 3200);
+            }
+          }
+          showToast(msg);
+        });
+      });
     });
   }
 
@@ -938,6 +1107,11 @@
     });
   }
 
+  window.SL_LOCALE_UTILS = {
+    normalizeLang: normalizeLang,
+    detectSystemLang: detectSystemLang
+  };
+
   /* ========================================================================
      Bootstrap
      ======================================================================== */
@@ -946,12 +1120,16 @@
 
     initLangSwitcher();
     initAudioControls();
+    initVideoPreview();
     initShowcase();
     initGallery();
     initSteamPopovers();
     initCopyEmail();
     initGlobalEvents();
     applyLanguage(detectInitialLang(), false);
+    window.addEventListener("languagechange", function () {
+      if (!hasExplicitLangOverride()) applyLanguage(detectSystemLang(), false);
+    });
     initReveals();
     initEmbers();
   });
