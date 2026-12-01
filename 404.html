@@ -2,35 +2,70 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <script>
+    if (window.location.pathname.indexOf("/stacking-legends/") === 0) {
+      document.write('<base href="/stacking-legends/" />');
+    }
+  </script>
   <title>Page Not Found — Stacking Legends: Card Craft</title>
   <meta name="description" content="This trail lies off our 1897 survey map. Return to Stacking Legends: Card Craft." />
   <meta name="robots" content="noindex" />
   <meta name="theme-color" content="#120C07" />
 
-  <link rel="icon" type="image/png" href="/stacking-legends/assets/favicon.png" />
-  <link rel="apple-touch-icon" href="/stacking-legends/assets/app-icon.png" />
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="apple-touch-icon" href="./assets/app-icon.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;500;600;700&family=Cinzel:wght@600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;500;600;700&family=Cinzel:wght@600;700&family=Noto+Serif+JP:wght@500;700&family=Noto+Serif+KR:wght@500;700&family=Noto+Serif+SC:wght@500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="/stacking-legends/styles.css" />
+  <link rel="stylesheet" href="./styles.css" />
 </head>
-<body data-title-en="Page Not Found — Stacking Legends: Card Craft" data-title-zh="未找到页面 — 堆叠传说：荒野拆包客">
+<body data-page="404" data-asset-prefix="./">
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="brand" href="/stacking-legends/">
-        <img class="brand-icon" src="/stacking-legends/assets/app-icon.png" alt="Stacking Legends App Icon" width="42" height="42" />
+      <a class="brand" href="./" data-i18n-aria="brand.aria" aria-label="Stacking Legends: Card Craft Home">
+        <img class="brand-icon" src="./assets/app-icon.png" alt="Stacking Legends App Icon" width="40" height="40" />
         <span class="brand-text">
-          <span class="brand-title" data-en="Stacking Legends: Card Craft" data-zh="堆叠传说：荒野拆包客">Stacking Legends: Card Craft</span>
-          <span class="brand-sub" data-en="1897 Frontier Survival &amp; Sim" data-zh="1897 荒野卡牌生存建造">1897 Frontier Survival &amp; Sim</span>
+          <span class="brand-title" data-i18n="brand.title">Stacking Legends: Card Craft</span>
+          <span class="brand-sub" data-i18n="brand.sub">1897 Frontier Survival &amp; Sim</span>
         </span>
       </a>
       <div class="header-actions">
-        <div class="lang-toggle" role="group" aria-label="Language Selector">
-          <button type="button" class="lang-btn active" data-set-lang="en" aria-pressed="true">EN</button>
-          <button type="button" class="lang-btn" data-set-lang="zh" aria-pressed="false">简体中文</button>
+        <div id="audio-control-wrap" class="audio-control-wrap">
+          <div id="audio-pill" class="audio-pill">
+            <button type="button" id="audio-toggle-btn" class="audio-toggle-btn" aria-pressed="false" data-i18n-aria="audio.aria.toggle" aria-label="Toggle 1897 frontier soundtrack">
+              <span class="audio-wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              <span id="audio-label-text" class="audio-label-text" data-i18n="audio.btn.muted">Music</span>
+            </button>
+            <button type="button" id="audio-drawer-btn" class="audio-drawer-btn" aria-expanded="false" aria-controls="audio-drawer" data-i18n-aria="audio.aria.drawer" aria-label="Choose soundtrack &amp; SFX">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+          </div>
+          <div id="audio-drawer" class="audio-drawer" role="dialog" aria-label="1897 Frontier Gramophone">
+            <div class="audio-drawer-head">
+              <div>
+                <strong data-i18n="audio.drawer.title">1897 Frontier Gramophone</strong>
+                <small id="audio-drawer-status" data-i18n="audio.status.paused">Muted · Click a track to play</small>
+              </div>
+              <button type="button" id="audio-drawer-close" class="audio-drawer-close" aria-label="Close music drawer">&times;</button>
+            </div>
+            <div id="audio-track-list" class="audio-track-list"></div>
+            <label class="audio-sfx-row">
+              <span data-i18n="audio.sfx.label">Tactile Card &amp; Brass Click SFX</span>
+              <input type="checkbox" id="audio-sfx-toggle" checked />
+            </label>
+          </div>
+        </div>
+
+        <div id="lang-dropdown" class="lang-dropdown">
+          <button type="button" id="lang-trigger" class="lang-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu" aria-label="Language Selector">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span id="lang-current-code">EN</span>
+            <svg class="lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div id="lang-menu" class="lang-menu" role="menu" aria-label="Choose Language"></div>
         </div>
       </div>
     </div>
@@ -39,19 +74,20 @@
   <main class="notfound-wrap">
     <div class="shell">
       <div class="notfound-card">
-        <span class="section-kicker" data-en="SURVEY MAP BOUNDARY" data-zh="超出勘测地图边界">SURVEY MAP BOUNDARY</span>
+        <span class="section-kicker" data-i18n="nf.kicker">SURVEY MAP BOUNDARY</span>
         <p class="notfound-code">404</p>
-        <h1 style="margin:0 0 12px;font-family:var(--font-display);font-size:1.65rem;" data-en="This Trail Is Off the Map" data-zh="前方小径尚未列入勘测地图">This Trail Is Off the Map</h1>
-        <p style="margin:0 0 26px;color:var(--text-secondary);" data-en="The page you followed doesn’t exist in our 1897 frontier ledger. Head back to camp or jump directly to Support and Privacy." data-zh="您访问的地址不在 1897 荒野账本中。请返回主营地首页，或前往帮助与隐私政策页面。">The page you followed doesn’t exist in our 1897 frontier ledger. Head back to camp or jump directly to Support and Privacy.</p>
+        <h1 style="margin:0 0 12px;font-family:var(--font-display);font-size:1.65rem;" data-i18n="nf.title">This Trail Is Off the Map</h1>
+        <p style="margin:0 0 26px;color:var(--text-secondary);" data-i18n="nf.desc">The page you followed doesn’t exist in our 1897 frontier ledger. Head back to camp or jump straight to Support and Privacy.</p>
         <div class="final-cta-actions">
-          <a class="btn btn-wax" href="/stacking-legends/" data-en="Return to Camp Home" data-zh="返回游戏首页">Return to Camp Home</a>
-          <a class="btn btn-brass" href="/stacking-legends/support/" data-en="Support &amp; FAQ" data-zh="帮助与支持">Support &amp; FAQ</a>
-          <a class="btn btn-brass" href="/stacking-legends/privacy/" data-en="Privacy Policy" data-zh="隐私政策">Privacy Policy</a>
+          <a class="btn btn-wax" href="./" data-i18n="nf.home">Return to Camp Home</a>
+          <a class="btn btn-brass" href="./support/" data-i18n="footer.support">Support &amp; FAQ</a>
+          <a class="btn btn-brass" href="./privacy/" data-i18n="footer.privacy">Privacy Policy</a>
         </div>
       </div>
     </div>
   </main>
 
-  <script src="/stacking-legends/site.js" defer></script>
+  <script src="./i18n.js" defer></script>
+  <script src="./site.js" defer></script>
 </body>
 </html>
