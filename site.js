@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Stacking Legends: Card Craft — v2.0 Interactive Site Controller
+   Stacking Legends: Card Craft — Interactive Site Controller
    5-Language Engine · Frontier Gramophone Audio & SFX · Interactive Showcase
    Steam Planned Channel Tooltip · Gallery Lightbox · Ambient Embers
    ========================================================================== */
@@ -662,14 +662,6 @@
       }
     });
 
-    // Regional App Store cross-promo URLs (e.g., Worthii CN when zh-Hans is active)
-    document.querySelectorAll("a[data-href-global][data-href-cn]").forEach(function (link) {
-      const targetHref = valid === "zh-Hans" ? link.getAttribute("data-href-cn") : link.getAttribute("data-href-global");
-      if (targetHref && link.getAttribute("href") !== targetHref) {
-        link.setAttribute("href", targetHref);
-      }
-    });
-
     // Update top-bar language trigger and radio checkmarks
     const langCodeEl = document.getElementById("lang-current-code");
     if (langCodeEl) langCodeEl.textContent = meta.short;
@@ -695,6 +687,8 @@
         window.history.replaceState({}, "", url.toString());
       } catch (_) {}
     }
+
+    window.dispatchEvent(new CustomEvent("studio-portfolio:lang", { detail: valid }));
   }
 
   /* ========================================================================

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Stacking Legends: Card Craft — v2.0 Flagship 1897 Frontier Launch Site
+   Stacking Legends: Card Craft — Flagship 1897 Frontier Official Site
    Dark Walnut, Aged Parchment, Burnished Brass & Crimson Wax Seal
    ========================================================================== */
 
@@ -2445,185 +2445,14 @@ input:focus-visible {
 }
 
 /* ==========================================================================
-   3-Product Studio Cross-Promo Matrix (#studio-portfolio)
+   Central Live Studio Portfolio Widget (#studio-portfolio)
    ========================================================================== */
 .portfolio-section {
-  padding: 20px 0 74px;
+  padding: 16px 0 72px;
 }
 
-.portfolio-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.portfolio-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  background: linear-gradient(180deg, rgba(37, 25, 15, 0.96), rgba(21, 14, 9, 0.99));
-  border: 1px solid rgba(200, 155, 79, 0.4);
-  box-shadow: var(--shadow-card);
-  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
-}
-
-.portfolio-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--brass-bright);
-  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.7), 0 0 32px rgba(229, 154, 56, 0.18);
-}
-
-.portfolio-card.is-current {
-  border-color: rgba(230, 194, 122, 0.72);
-  box-shadow:
-    var(--shadow-card),
-    0 0 0 1px rgba(230, 194, 122, 0.25),
-    0 0 34px rgba(229, 154, 56, 0.16);
-}
-
-.portfolio-banner-wrap {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  background: #100a06;
-  border-bottom: 1px solid var(--brass-dim);
-}
-
-.portfolio-banner-wrap img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.portfolio-card:hover .portfolio-banner-wrap img {
-  transform: scale(1.04);
-}
-
-.portfolio-banner-scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(16, 10, 6, 0.12) 0%, rgba(16, 10, 6, 0.08) 50%, rgba(18, 12, 7, 0.78) 100%);
-  pointer-events: none;
-}
-
-.portfolio-current-badge {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 11px;
-  border-radius: 999px;
-  font-size: 0.71rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  color: #d8fbe5;
-  background: rgba(27, 63, 42, 0.92);
-  border: 1px solid rgba(123, 211, 156, 0.68);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
-}
-
-.portfolio-current-badge::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--emerald-bright);
-  box-shadow: 0 0 8px var(--emerald-bright);
-}
-
-.portfolio-head-row {
-  display: flex;
-  align-items: flex-end;
-  gap: 13px;
-  padding: 0 20px;
-  margin-top: -28px;
-  position: relative;
-  z-index: 2;
-}
-
-.portfolio-icon {
-  width: 56px;
-  height: 56px;
-  border-radius: 14px;
-  border: 2px solid var(--brass-bright);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65);
-  background: #140d07;
-  flex-shrink: 0;
-}
-
-.portfolio-titles {
-  min-width: 0;
-  padding-bottom: 2px;
-}
-
-.portfolio-cat {
-  display: block;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--amber);
-  line-height: 1.25;
-}
-
-.portfolio-titles h3 {
-  margin: 2px 0 0;
+.portfolio-section .sp-title {
   font-family: var(--font-display);
-  font-size: 1.08rem;
-  line-height: 1.26;
-  color: var(--text-primary);
-}
-
-.portfolio-body {
-  padding: 14px 20px 20px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-.portfolio-body p {
-  margin: 0 0 18px;
-  font-size: 0.88rem;
-  line-height: 1.62;
-  color: var(--text-secondary);
-  flex: 1;
-}
-
-.portfolio-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-  margin-top: auto;
-}
-
-.portfolio-actions .btn {
-  flex: 1 1 120px;
-  min-height: 40px;
-  padding: 8px 13px;
-  font-size: 0.82rem;
-}
-
-.portfolio-here-pill {
-  flex: 1 1 120px;
-  min-height: 40px;
-  padding: 8px 12px;
-  border-radius: 10px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--brass-bright);
-  background: rgba(200, 155, 79, 0.12);
-  border: 1px dashed rgba(200, 155, 79, 0.45);
-  text-align: center;
 }
 
 /* ==========================================================================
@@ -3087,9 +2916,6 @@ input:focus-visible {
   .pillars-grid,
   .craft-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .portfolio-grid {
-    grid-template-columns: 1fr;
   }
   .deed-grid,
   .contact-grid,
