@@ -219,8 +219,8 @@
         },
         lore: {
           en: "Chugs across canyon trestles hauling crates straight between camp and town exchange—the beating heart of a Rail & Ledger empire.",
-          "zh-Hans": "拖着满车板条箱穿行红岩栈桥，把营地与银叶交易所串成一条日进斗金的铁路命脉。",
-          "zh-Hant": "拉著滿車木箱穿梭峽谷棧橋，把營地和銀葉交易所串成一條源源不絕的黃金鐵路線。",
+          "zh-Hans": "拖着满车板条箱穿行红岩栈桥，把营地与银穗交易所串成一条日进斗金的铁路命脉。",
+          "zh-Hant": "拉著滿車木箱穿梭峽谷棧橋，把營地和銀穗交易所串成一條源源不絕的黃金鐵路線。",
           ja: "木箱を満載して渓谷の鉄橋を駆け抜け、キャンプと街の取引所を結ぶ鉄道大亨ビルドの心臓部。",
           ko: "화물 상자를 가득 싣고 협곡 철교를 가로지릅니다. 캠프와 마을 거래소를 잇는 철도 재벌 빌드의 심장이죠."
         },
@@ -515,10 +515,10 @@
         },
         name: {
           en: "Old Scar Alpha",
-          "zh-Hans": "独眼老疤头狼",
-          "zh-Hant": "獨眼老疤頭狼",
-          ja: "古傷の群れ長",
-          ko: "옛 흉터 알파"
+          "zh-Hans": "疤面老狼王",
+          "zh-Hant": "疤面老狼王",
+          ja: "傷面の古狼王",
+          ko: "흉터 난 늙은 늑대왕"
         },
         lore: {
           en: "Ruler of Pinewind Fork. Telegraphs ferocious lunges as storm clouds roll in—swap ranks, brace at the right beat, and turn its howl against the pack.",
@@ -607,15 +607,15 @@
         ratio: "wide",
         tag: {
           en: "LIVING TOWN · III",
-          "zh-Hans": "活态城镇 · 银叶",
-          "zh-Hant": "活態城鎮・銀葉",
+          "zh-Hans": "活态城镇 · 银穗",
+          "zh-Hant": "活態城鎮・銀穗",
           ja: "辺境の街・シルバーリーフ",
           ko: "살아 있는 마을 · 실버리프"
         },
         name: {
           en: "Silverleaf Exchange",
-          "zh-Hans": "银叶交易所",
-          "zh-Hant": "銀葉交易所",
+          "zh-Hans": "银穗交易所",
+          "zh-Hant": "銀穗交易所",
           ja: "シルバーリーフ取引街",
           ko: "실버리프 거래소"
         },
@@ -918,6 +918,9 @@
       "social.douyin": "Douyin · 990588775",
       "social.douyin.copy": "Copy Douyin ID 990588775",
       "social.douyin.copied": "Copied Douyin ID: 990588775",
+      "social.xhs": "RedNote · 495286617",
+      "social.xhs.copy": "Copy RedNote ID 495286617",
+      "social.xhs.copied": "Copied RedNote ID: 495286617 (墨羽AI工作室)",
       "social.email": "moyuziya@163.com",
 
       // Support Social Strip
@@ -963,7 +966,7 @@
       "press.b1": "326 oil-painted 1897 cards & 217 intuitive causal recipes grounded in frontier craft",
       "press.b2": "Live 2.5D copper-wire automation linking windmills, coal dynamos, sawbenches & blast furnaces",
       "press.b3": "5 strict non-duplicate buildcraft archetypes plus 4-to-1 fusion with 12 forge affixes",
-      "press.b4": "10 wilderness expedition sites, 4 challenge tiers, and 12 multi-phase bosses (including 2 secret encounters)",
+      "press.b4": "50 landmarks across 5 frontier routes, 10 enterable wilderness sites with 4 challenge tiers, and 12 multi-phase bosses (including 2 secret encounters)",
       "press.b5": "3 hand-painted towns, 12 named settlers, Saloon Darts & Liar’s Dice, 72 medals & 1897 Postcard Studio",
       "press.b6": "Fair buyout deal: Free 45–65 min opening + $4.99 one-time unlock · Zero ads, zero gacha, zero data collected",
 
@@ -1098,7 +1101,7 @@
       "gallery.5.desc": "达成 72 项拓荒成就即可收藏 72 幅专属油画与 38 枚古铜徽章，解锁传家卡背和桌面摆件，还能在 1897 明信片摄影棚一键导出精致画框存相册。",
       "gallery.6.badge": "06 · 三大活态边境镇",
       "gallery.6.title": "三座手绘城镇、十二位居民与酒馆余兴",
-      "gallery.6.desc": "跑商松溪镇、红岩与银叶三镇，接商会委托、扩建大篷车马站运力、结识 12 位有脾气有故事的边境居民，晚上顺手去酒馆打局飞镖或摇吹牛骰子。",
+      "gallery.6.desc": "跑商松溪镇、红岩与银穗三镇，接商会委托、扩建大篷车马站运力、结识 12 位有脾气有故事的边境居民，晚上顺手去酒馆打局飞镖或摇吹牛骰子。",
 
       "features.kicker": "从第一封火漆邮包到七幕尾声",
       "features.title": "荒野拓荒的六大硬核乐趣",
@@ -1112,7 +1115,7 @@
       "pillar.4.title": "十处远征险境与十二位多阶段首领",
       "pillar.4.desc": "直接往营地右侧的大篷车抽屉装补给和队员，远征十处险境、攻克四档难度。读意图、换阵位、炸药破盾，一路打穿含 2 位隐藏终局首领在内的十二位强敌。",
       "pillar.5.title": "三大手绘城镇、12 位居民与酒馆小游戏",
-      "pillar.5.desc": "在松溪镇、红岩与银叶积累商会声望、升级马站车队、听 12 位边境居民讲江湖旧事，闲下来就在酒馆投两轮飞镖、玩局吹牛骰子。",
+      "pillar.5.desc": "在松溪镇、红岩与银穗积累商会声望、升级马站车队、听 12 位边境居民讲江湖旧事，闲下来就在酒馆投两轮飞镖、玩局吹牛骰子。",
       "pillar.6.title": "电报暗码主线、72 枚勋章与明信片留影",
       "pillar.6.desc": "一步步拼齐韦尔先生的电报暗码软木板，迎来完整的七幕手绘尾声。收齐 72 幅勋章油画、38 枚古铜徽章与传家卡背，用 1897 摄影棚定格你的得意营地。",
 
@@ -1278,6 +1281,9 @@
       "social.douyin": "抖音 · 990588775",
       "social.douyin.copy": "点击复制抖音号 990588775",
       "social.douyin.copied": "已复制抖音号：990588775",
+      "social.xhs": "小红书 · 495286617",
+      "social.xhs.copy": "点击复制小红书号 495286617",
+      "social.xhs.copied": "已复制小红书号：495286617（墨羽AI工作室）",
       "social.email": "moyuziya@163.com",
 
       "sup.social.title": "关注墨羽工作室官方动态",
@@ -1321,7 +1327,7 @@
       "press.b1": "326 张手绘油画风 1897 卡牌与 217 条符合生活直觉的因果合成配方",
       "press.b2": "2.5D 真实铜线供电自动化：风车、燃煤发电机直连锯木台与炼钢高炉，断电也能人手顶上",
       "press.b3": "5 大严格去重流派羁绊与四合一锻造升级，附带 12 种稀有词条",
-      "press.b4": "10 处荒野远征地点、4 档难度挑战与 12 位多阶段首领（含 2 位隐藏终局首领）",
+      "press.b4": "5 条生态路线 50 处地标、10 处可进入荒野险境、4 档难度挑战与 12 位多阶段首领（含 2 位隐藏终局首领）",
       "press.b5": "3 座手绘边境城镇、12 位有名有姓的拓荒者、酒馆飞镖与吹牛骰子，外加 72 枚勋章与 1897 明信片相馆",
       "press.b6": "良心买断制：开篇 45–65 分钟免费体验 + $4.99 一次性买断，零广告、零抽卡、零数据收集",
 
@@ -1358,7 +1364,7 @@
       "press.asset.art1.title": "木构风车卡牌原画",
       "press.asset.art2.title": "石砌高炉卡牌原画",
       "press.asset.art3.title": "旧疤头狼 · 首领原画",
-      "press.asset.art4.title": "银叶镇 · 边境城镇全景",
+      "press.asset.art4.title": "银穗镇 · 边境城镇全景",
       "press.asset.pack.meta": "透明底 WebP · 皮革火漆邮包",
       "press.asset.card.meta": "WebP · 实装油画卡牌原图",
       "press.asset.boss.meta": "WebP · 多阶段首领原画",
@@ -1456,7 +1462,7 @@
       "gallery.5.desc": "達成 72 項拓荒成就就能收藏 72 幅專屬油畫與 38 枚古銅徽章，解鎖傳家卡背與桌面擺飾，還能用內建 1897 明信片攝影棚一鍵存進相簿曬圖。",
       "gallery.6.badge": "06・三大活態邊境鎮",
       "gallery.6.title": "三座手繪小鎮、十二位居民與酒館小遊戲",
-      "gallery.6.desc": "走訪松溪鎮、紅岩與銀葉三座城鎮，接商會委託、擴充大篷車馬站運力、認識 12 位有血有肉的邊境居民，晚上還能到酒館玩飛鏢和吹牛骰子。",
+      "gallery.6.desc": "走訪松溪鎮、紅岩與銀穗三座城鎮，接商會委託、擴充大篷車馬站運力、認識 12 位有血有肉的邊境居民，晚上還能到酒館玩飛鏢和吹牛骰子。",
 
       "features.kicker": "從第一封火漆郵包到七幕尾聲",
       "features.title": "荒野開拓的六大紮實體驗",
@@ -1470,7 +1476,7 @@
       "pillar.4.title": "十處遠征險境與十二位多階段頭目",
       "pillar.4.desc": "直接從營地把補給與隊員塞進右側大篷車抽屜，出征十處險境、挑戰四階難度。判讀招式、切換陣位、丟炸藥破盾，一路打穿含 2 位隱藏終局頭目在內的十二位強敵。",
       "pillar.5.title": "三大手繪小鎮、12 位居民與酒館餘興",
-      "pillar.5.desc": "在松溪鎮、紅岩與銀葉累積商會聲望、升級馬站車隊、聽 12 位邊境居民聊起荒野往事，閒暇時去酒館擲兩場飛鏢、搖幾局吹牛骰子。",
+      "pillar.5.desc": "在松溪鎮、紅岩與銀穗累積商會聲望、升級馬站車隊、聽 12 位邊境居民聊起荒野往事，閒暇時去酒館擲兩場飛鏢、搖幾局吹牛骰子。",
       "pillar.6.title": "電報暗碼主線、72 枚勳章與明信片工坊",
       "pillar.6.desc": "一步步拼湊韋爾先生的電報暗碼軟木板，迎向完整七幕手繪尾聲。收藏 72 幅勳章油畫、38 枚古銅徽章與傳家卡背，用 1897 攝影棚定格最得意的營地牌陣。",
 
@@ -1570,7 +1576,7 @@
       "sup.meta.plat": "支援平台：",
       "sup.meta.plat.val": "iPhone & iPad（Steam 籌備中）",
       "sup.meta.lang": "官網語系：",
-      "sup.meta.lang.val": "繁中・EN・简中・日本語・한국어",
+      "sup.meta.lang.val": "繁中・EN・簡中・日本語・한국어",
       "sup.contact.title": "直達開發者信箱",
       "sup.contact.desc": "每一封玩家來信我們都會親自看並盡快回覆。無論是玩法疑問、復原購買協助或畫面問題，直接寫信來就好：",
       "sup.contact.copy": "複製信箱",
@@ -1636,6 +1642,9 @@
       "social.douyin": "抖音・990588775",
       "social.douyin.copy": "點擊複製抖音帳號 990588775",
       "social.douyin.copied": "已複製抖音 ID：990588775",
+      "social.xhs": "小紅書・495286617",
+      "social.xhs.copy": "點擊複製小紅書號 495286617",
+      "social.xhs.copied": "已複製小紅書號：495286617（墨羽AI工作室）",
       "social.email": "moyuziya@163.com",
 
       "sup.social.title": "追蹤墨羽工作室最新動態",
@@ -1679,7 +1688,7 @@
       "press.b1": "326 張手繪油畫風 1897 卡牌與 217 條直覺因果合成配方",
       "press.b2": "2.5D 實體銅線電力自動化：風車與燃煤發電機直連鋸木台和高爐，跳電時可即時派人力接手",
       "press.b3": "5 大嚴格去重流派羈絆與 4 合 1 鍛造進階，搭配 12 種稀有詞綴",
-      "press.b4": "10 處荒野遠征地點、4 階挑戰難度與 12 位多階段頭目（含 2 位隱藏終局頭目）",
+      "press.b4": "5 條生態路線 50 處地標、10 處可進入荒野險境、4 階挑戰難度與 12 位多階段頭目（含 2 位隱藏終局頭目）",
       "press.b5": "3 座手繪邊境小鎮、12 位具名拓荒者、酒館飛鏢與吹牛骰子，外加 72 枚勳章與 1897 明信片相館",
       "press.b6": "誠實買斷制：免費遊玩 45–65 分鐘開篇章節 + $4.99 單次解鎖完整版・零廣告、零抽卡、零資料蒐集",
 
@@ -1716,7 +1725,7 @@
       "press.asset.art1.title": "原木風車卡牌原畫",
       "press.asset.art2.title": "石砌高爐卡牌原畫",
       "press.asset.art3.title": "舊疤頭狼・頭目原畫",
-      "press.asset.art4.title": "銀葉鎮・邊境小鎮全景",
+      "press.asset.art4.title": "銀穗鎮・邊境小鎮全景",
       "press.asset.pack.meta": "透明背景 WebP・皮革火漆郵包",
       "press.asset.card.meta": "WebP・實裝油畫卡牌原圖",
       "press.asset.boss.meta": "WebP・多階段頭目原畫",
@@ -1808,7 +1817,7 @@
       "gallery.3.desc": "敵の攻撃予告を読み切り、前衛・後衛の陣形入れ替え、防御、集中斉射やダイナマイトで突破。各エリア4段階の難度に加え、2体の隠しエンドボスが待ち受ける。",
       "gallery.4.badge": "04・5大ビルド構築",
       "gallery.4.title": "重複不可の5大シナジー＆12種の鍛造特性",
-      "gallery.4.desc": "高電圧工学、炉端と牧場、狼の絆レンジャー、辺境ガンミス、鉄道＆台帳の5軸を展開。同名カードの重ね稼ぎは一切効かず、4枚合成でレア特性を刻む奥深い構築。",
+      "gallery.4.desc": "高電圧工学、炉端と牧場、狼の絆レンジャー、辺境ガンスミス、鉄道＆台帳の5軸を展開。同名カードの重ね稼ぎは一切効かず、4枚合成でレア特性を刻む奥深い構築。",
       "gallery.5.badge": "05・勲章油彩＆ポストカード",
       "gallery.5.title": "72の勲章アート＆1897 ポストカード撮影室",
       "gallery.5.desc": "72枚の記念油彩、38個のアンティーク真鍮メダル、カードバックや卓上小物を収集。自慢のキャンプを額装ポストカードに仕上げて写真アプリへ保存できる。",
@@ -1994,6 +2003,9 @@
       "social.douyin": "Douyin・990588775",
       "social.douyin.copy": "Douyin ID 990588775 をコピー",
       "social.douyin.copied": "Douyin ID をコピーしました：990588775",
+      "social.xhs": "RED・495286617",
+      "social.xhs.copy": "RED(小紅書) ID 495286617 をコピー",
+      "social.xhs.copied": "RED ID をコピーしました：495286617",
       "social.email": "moyuziya@163.com",
 
       "sup.social.title": "YU MO AI LAB の最新情報をチェック",
@@ -2037,7 +2049,7 @@
       "press.b1": "326枚の油彩タッチ1897カードと、現実の因果に沿った217種の直感クラフトレシピ",
       "press.b2": "風車・石炭ダイナモから高炉まで銅線でつなぐ2.5D卓上自動化（停電時は手動配置も可）",
       "press.b3": "同名重複なしの5大ビルドシナジーと、12種のレア特性が付く4枚合体鍛造",
-      "press.b4": "10か所の荒野遠征エリア、4段階の難易度、隠し2体を含む12体の多段階ボス戦",
+      "press.b4": "5つの生態ルート50か所の名所、侵入可能な10か所の荒野秘境、4段階の難易度、隠し2体を含む12体の多段階ボス戦",
       "press.b5": "3つの手描き辺境タウン、12人の入植者、酒場のダーツ＆ライアーズダイス、72種の勲章＆1897絵葉書スタジオ",
       "press.b6": "誠実な買い切り設計：序章45〜65分無料＋$4.99買い切り・広告なし・ガチャなし・データ収集なし",
 
@@ -2073,8 +2085,8 @@
       "press.asset.pack4.title": "ヴェイルの秘宝パック",
       "press.asset.art1.title": "木組みの風車 カードアート",
       "press.asset.art2.title": "石積み高炉 カードアート",
-      "press.asset.art3.title": "古傷の群れ長・ボスアート",
-      "press.asset.art4.title": "銀葉町・辺境タウン全景",
+      "press.asset.art3.title": "傷面の古狼王・ボスアート",
+      "press.asset.art4.title": "シルバーリーフの町・辺境タウン全景",
       "press.asset.pack.meta": "透過 WebP・革製封蝋パック",
       "press.asset.card.meta": "WebP・実機収録油彩カード",
       "press.asset.boss.meta": "WebP・多段階ボスアート",
@@ -2352,6 +2364,9 @@
       "social.douyin": "Douyin · 990588775",
       "social.douyin.copy": "Douyin ID 990588775 복사",
       "social.douyin.copied": "Douyin ID 복사 완료: 990588775",
+      "social.xhs": "RedNote · 495286617",
+      "social.xhs.copy": "샤오홍슈 ID 495286617 복사",
+      "social.xhs.copied": "샤오홍슈 ID 복사 완료: 495286617",
       "social.email": "moyuziya@163.com",
 
       "sup.social.title": "YU MO AI LAB 공식 소식 팔로우",
@@ -2395,7 +2410,7 @@
       "press.b1": "유화풍 1897 오리지널 카드 326장과 현실 인과에 맞춘 직관적 조합 레시피 217종",
       "press.b2": "풍차·석탄 발전기에서 제재소·용광로까지 구리선으로 잇는 2.5D 실시간 탁상 자동화",
       "press.b3": "동일 카드 중복을 배제한 5대 시너지 아키타입과 12종 희귀 접사가 붙는 4합1 단조",
-      "press.b4": "황야 원정지 10곳, 4단계 난이도, 숨겨진 엔드게임 보스 2종 포함 멀티 페이즈 보스 12명",
+      "press.b4": "5개 생태 루트 50개 랜드마크, 진입 가능한 황야 유적 10곳, 4단계 난이도, 숨겨진 엔드게임 보스 2종 포함 멀티 페이즈 보스 12명",
       "press.b5": "손그림 변경 마을 3곳, 개척자 12명, 술집 다트·라이어스 다이스, 훈장 72종 및 1897 엽서 사진관",
       "press.b6": "정직한 단발성 구매: 45~65분 무료 체험 + $4.99 완전판 해금 · 광고·뽑기·데이터 수집 제로",
 
@@ -2431,7 +2446,7 @@
       "press.asset.pack4.title": "베일 유물 팩",
       "press.asset.art1.title": "목재 풍차 카드 원화",
       "press.asset.art2.title": "석조 용광로 카드 원화",
-      "press.asset.art3.title": "올드 스카 — 알파 보스 원화",
+      "press.asset.art3.title": "흉터 난 늙은 늑대왕 · 보스 원화",
       "press.asset.art4.title": "실버리프 변경 마을 전경",
       "press.asset.pack.meta": "투명 배경 WebP · 가죽 밀랍 팩",
       "press.asset.card.meta": "WebP · 인게임 유화 카드 원화",
