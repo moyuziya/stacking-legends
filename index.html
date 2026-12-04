@@ -249,9 +249,9 @@
     <section id="preview" class="section preview-section">
       <div class="shell">
         <div class="section-head reveal">
-          <span class="section-kicker" data-i18n="preview.kicker">LIVE GAMEPLAY PREVIEW · 1897</span>
+          <span class="section-kicker" data-i18n="preview.kicker">LIVE GAMEPLAY THEATER · 1897</span>
           <h2 data-i18n="preview.title">Watch the Frontier Desk Come Alive</h2>
-          <p data-i18n="preview.desc">A 37-second live in-engine capture: crack crimson wax seals, route copper wires from windmills to blast furnaces, and clash with multi-phase frontier bosses.</p>
+          <p data-i18n="preview.desc">Three real in-engine gameplay perspectives scored with our official Title Theme &amp; live Epic/Legendary reveal SFX: switch between the full trailer, card backs &amp; towns deep dive, and branching boss expeditions.</p>
         </div>
         <div class="brass-rule" aria-hidden="true"><span class="brass-rule-diamond"></span></div>
 
@@ -260,11 +260,18 @@
             <div class="cinema-bar-left">
               <span class="cinema-reel-pill">
                 <span class="cinema-reel-dot" aria-hidden="true"></span>
-                <span data-i18n="preview.badge">REAL ENGINE REEL · 1280P H.264</span>
+                <span data-i18n="preview.badge">REAL ENGINE REEL · 16:9 H.264 · TITLE OST &amp; SFX</span>
               </span>
-              <span class="cinema-reel-lang" data-i18n="preview.reel.label">EN / Global Reel</span>
+              <span id="cinema-active-reel-label" class="cinema-reel-lang" data-i18n="preview.reel.label">EN / Global · Official Trailer</span>
             </div>
-            <a class="cinema-press-link" href="./press/#press-videos" data-i18n="preview.press.link">Download Full Reel in Press Kit →</a>
+            <a class="cinema-press-link" href="./press/#press-videos" data-i18n="preview.press.link">Download All HD Reels in Press Kit →</a>
+          </div>
+
+          <!-- Multi-Perspective Video Perspective Switcher -->
+          <div class="cinema-reel-tabs" role="tablist" aria-label="Gameplay Video Perspectives">
+            <button type="button" class="cinema-reel-tab active" role="tab" aria-selected="true" data-reel="flagship" data-i18n="preview.tab.flagship">01 · Official Launch Trailer</button>
+            <button type="button" class="cinema-reel-tab" role="tab" aria-selected="false" data-reel="deepdive" data-i18n="preview.tab.deepdive">02 · Packs, Card Backs &amp; Towns</button>
+            <button type="button" class="cinema-reel-tab" role="tab" aria-selected="false" data-reel="expedition" data-i18n="preview.tab.expedition">03 · Routes &amp; Boss Combat</button>
           </div>
 
           <div class="cinema-viewport">
@@ -290,12 +297,51 @@
 
           <div class="cinema-footer-bar">
             <div class="cinema-chapters">
-              <span class="cinema-chapter-chip" data-i18n="preview.c1">01 · Wax-Seal Opening</span>
-              <span class="cinema-chapter-chip" data-i18n="preview.c2">02 · Live Copper Grid</span>
-              <span class="cinema-chapter-chip" data-i18n="preview.c3">03 · Boss Expeditions</span>
+              <span id="cinema-chip-1" class="cinema-chapter-chip" data-i18n="preview.c1">01 · Wax Packs &amp; Foil SFX</span>
+              <span id="cinema-chip-2" class="cinema-chapter-chip" data-i18n="preview.c2">02 · Card Zoom &amp; Copper Grid</span>
+              <span id="cinema-chip-3" class="cinema-chapter-chip" data-i18n="preview.c3">03 · Card Backs, Towns &amp; Bosses</span>
             </div>
-            <span class="cinema-audio-note" data-i18n="preview.audio.note">Starts muted · Unmuting automatically pauses site music</span>
+            <span class="cinema-audio-note" data-i18n="preview.audio.note">Starts muted · Title Theme OST + real SFX · Unmuting pauses site music</span>
           </div>
+        </div>
+
+        <!-- 3-Perspective Visual Reel Strip (Click to Switch Instantly) -->
+        <div class="cinema-reel-cards reveal" aria-label="Switch Gameplay Video Perspective">
+          <button type="button" class="cinema-reel-card active" data-reel="flagship">
+            <div class="cinema-reel-thumb">
+              <img src="./assets/video/preview-en-poster.webp" data-src-template="./assets/video/preview-{lang}-poster.webp" data-src-en="./assets/video/preview-en-poster.webp" data-src-zh="./assets/video/preview-zh-poster.webp" alt="Official Gameplay Trailer" loading="lazy" width="1280" height="720" />
+              <span class="cinema-reel-play" aria-hidden="true">▶</span>
+            </div>
+            <div class="cinema-reel-card-body">
+              <span class="cinema-reel-card-kicker" data-i18n="preview.card1.kicker">REEL 01 · FULL OVERVIEW</span>
+              <strong data-i18n="preview.card1.title">Official Gameplay Trailer</strong>
+              <span class="cinema-reel-card-desc" data-i18n="preview.card1.desc">Wax-seal Epic/Legendary pulls, card zoom, copper automation, card backs, towns &amp; bosses.</span>
+            </div>
+          </button>
+
+          <button type="button" class="cinema-reel-card" data-reel="deepdive">
+            <div class="cinema-reel-thumb">
+              <img src="./assets/video/deepdive-en-poster.webp" data-src-en="./assets/video/deepdive-en-poster.webp" data-src-zh="./assets/video/deepdive-zh-poster.webp" alt="Packs, Card Backs and Living Towns Deep Dive" loading="lazy" width="1280" height="720" />
+              <span class="cinema-reel-play" aria-hidden="true">▶</span>
+            </div>
+            <div class="cinema-reel-card-body">
+              <span class="cinema-reel-card-kicker" data-i18n="preview.card2.kicker">REEL 02 · CRAFT &amp; TOWNS</span>
+              <strong data-i18n="preview.card2.title">Packs, Card Backs &amp; Living Towns</strong>
+              <span class="cinema-reel-card-desc" data-i18n="preview.card2.desc">Magnified oil cards, 8-card-back museum switching, live contracts, saloon &amp; red-string ciphers.</span>
+            </div>
+          </button>
+
+          <button type="button" class="cinema-reel-card" data-reel="expedition">
+            <div class="cinema-reel-thumb">
+              <img src="./assets/video/expedition-en-poster.webp" data-src-en="./assets/video/expedition-en-poster.webp" data-src-zh="./assets/video/expedition-zh-poster.webp" alt="Expedition Routes and Multi-Phase Boss Combat" loading="lazy" width="1280" height="720" />
+              <span class="cinema-reel-play" aria-hidden="true">▶</span>
+            </div>
+            <div class="cinema-reel-card-body">
+              <span class="cinema-reel-card-kicker" data-i18n="preview.card3.kicker">REEL 03 · ACTION &amp; ROUTES</span>
+              <strong data-i18n="preview.card3.title">Expedition Routes &amp; Boss Combat</strong>
+              <span class="cinema-reel-card-desc" data-i18n="preview.card3.desc">50-landmark survey chart, 8-node branching trails, Phase-2 boss cut-ins &amp; hero ultimates.</span>
+            </div>
+          </button>
         </div>
       </div>
     </section>
@@ -334,7 +380,7 @@
         <div class="gallery-grid reveal">
           <button type="button" class="gallery-card">
             <div class="gallery-thumb-wrap">
-              <img src="./assets/gallery/01-camp-en.webp" data-src-en="./assets/gallery/01-camp-en.webp" data-src-zh="./assets/gallery/01-camp-zh.webp" data-alt-key="gallery.1.title" alt="2.5D Copper-Wire Tabletop Automation" loading="lazy" width="1440" height="662" />
+              <img src="./assets/gallery/01-camp-en.webp" data-src-template="./assets/gallery/01-camp-{lang}.webp" data-src-en="./assets/gallery/01-camp-en.webp" data-src-zh="./assets/gallery/01-camp-zh.webp" data-alt-key="gallery.1.title" alt="2.5D Copper-Wire Tabletop Automation" loading="lazy" width="1440" height="664" />
               <span class="gallery-badge" data-i18n="gallery.1.badge">01 · CAMP AUTOMATION</span>
               <span class="gallery-zoom-hint" data-i18n="gallery.zoom">Inspect ⤢</span>
             </div>
@@ -346,7 +392,7 @@
 
           <button type="button" class="gallery-card">
             <div class="gallery-thumb-wrap">
-              <img src="./assets/gallery/02-pack-en.webp" data-src-en="./assets/gallery/02-pack-en.webp" data-src-zh="./assets/gallery/02-pack-zh.webp" data-alt-key="gallery.2.title" alt="Tactile Wax-Seal Pack Reveals" loading="lazy" width="1440" height="662" />
+              <img src="./assets/gallery/02-pack-en.webp" data-src-template="./assets/gallery/02-pack-{lang}.webp" data-src-en="./assets/gallery/02-pack-en.webp" data-src-zh="./assets/gallery/02-pack-zh.webp" data-alt-key="gallery.2.title" alt="Tactile Wax-Seal Pack Reveals" loading="lazy" width="1440" height="664" />
               <span class="gallery-badge" data-i18n="gallery.2.badge">02 · WAX-SEAL UNBOXING</span>
               <span class="gallery-zoom-hint" data-i18n="gallery.zoom">Inspect ⤢</span>
             </div>
@@ -358,7 +404,7 @@
 
           <button type="button" class="gallery-card">
             <div class="gallery-thumb-wrap">
-              <img src="./assets/gallery/03-boss-en.webp" data-src-en="./assets/gallery/03-boss-en.webp" data-src-zh="./assets/gallery/03-boss-zh.webp" data-alt-key="gallery.3.title" alt="10 Wilderness Sites &amp; 12 Multi-Phase Bosses" loading="lazy" width="1440" height="662" />
+              <img src="./assets/gallery/03-boss-en.webp" data-src-template="./assets/gallery/03-boss-{lang}.webp" data-src-en="./assets/gallery/03-boss-en.webp" data-src-zh="./assets/gallery/03-boss-zh.webp" data-alt-key="gallery.3.title" alt="10 Wilderness Sites &amp; 12 Multi-Phase Bosses" loading="lazy" width="1440" height="664" />
               <span class="gallery-badge" data-i18n="gallery.3.badge">03 · BOSS EXPEDITIONS</span>
               <span class="gallery-zoom-hint" data-i18n="gallery.zoom">Inspect ⤢</span>
             </div>
@@ -370,7 +416,7 @@
 
           <button type="button" class="gallery-card">
             <div class="gallery-thumb-wrap">
-              <img src="./assets/gallery/04-archetypes-en.webp" data-src-en="./assets/gallery/04-archetypes-en.webp" data-src-zh="./assets/gallery/04-archetypes-zh.webp" data-alt-key="gallery.4.title" alt="5 Strict Non-Duplicate Archetypes &amp; 12 Forge Traits" loading="lazy" width="1440" height="662" />
+              <img src="./assets/gallery/04-archetypes-en.webp" data-src-template="./assets/gallery/04-archetypes-{lang}.webp" data-src-en="./assets/gallery/04-archetypes-en.webp" data-src-zh="./assets/gallery/04-archetypes-zh.webp" data-alt-key="gallery.4.title" alt="5 Strict Non-Duplicate Archetypes &amp; 12 Forge Traits" loading="lazy" width="1440" height="664" />
               <span class="gallery-badge" data-i18n="gallery.4.badge">04 · BUILDCRAFT SYNERGIES</span>
               <span class="gallery-zoom-hint" data-i18n="gallery.zoom">Inspect ⤢</span>
             </div>
@@ -382,7 +428,7 @@
 
           <button type="button" class="gallery-card">
             <div class="gallery-thumb-wrap">
-              <img src="./assets/gallery/05-medals-en.webp" data-src-en="./assets/gallery/05-medals-en.webp" data-src-zh="./assets/gallery/05-medals-zh.webp" data-alt-key="gallery.5.title" alt="72 Medals, Unique Oil Art &amp; 1897 Postcard Studio" loading="lazy" width="1440" height="662" />
+              <img src="./assets/gallery/05-medals-en.webp" data-src-template="./assets/gallery/05-medals-{lang}.webp" data-src-en="./assets/gallery/05-medals-en.webp" data-src-zh="./assets/gallery/05-medals-zh.webp" data-alt-key="gallery.5.title" alt="72 Medals, Unique Oil Art &amp; 1897 Postcard Studio" loading="lazy" width="1440" height="664" />
               <span class="gallery-badge" data-i18n="gallery.5.badge">05 · MEDALS &amp; PHOTO STUDIO</span>
               <span class="gallery-zoom-hint" data-i18n="gallery.zoom">Inspect ⤢</span>
             </div>
@@ -394,7 +440,7 @@
 
           <button type="button" class="gallery-card">
             <div class="gallery-thumb-wrap">
-              <img src="./assets/gallery/06-town-en.webp" data-src-en="./assets/gallery/06-town-en.webp" data-src-zh="./assets/gallery/06-town-zh.webp" data-alt-key="gallery.6.title" alt="Three Hand-Painted Towns &amp; Saloon Nights" loading="lazy" width="1440" height="662" />
+              <img src="./assets/gallery/06-town-en.webp" data-src-template="./assets/gallery/06-town-{lang}.webp" data-src-en="./assets/gallery/06-town-en.webp" data-src-zh="./assets/gallery/06-town-zh.webp" data-alt-key="gallery.6.title" alt="Three Hand-Painted Towns &amp; Saloon Nights" loading="lazy" width="1440" height="664" />
               <span class="gallery-badge" data-i18n="gallery.6.badge">06 · THREE LIVING TOWNS</span>
               <span class="gallery-zoom-hint" data-i18n="gallery.zoom">Inspect ⤢</span>
             </div>

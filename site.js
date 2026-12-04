@@ -631,9 +631,17 @@
       if (val) el.setAttribute("aria-label", val);
     });
 
-    // Localized gallery screenshots (zh-Hans/zh-Hant -> zh; en/ko/ja -> en)
-    document.querySelectorAll("img[data-src-en][data-src-zh]").forEach(function (img) {
-      const nextSrc = meta.shotLang === "zh" ? img.getAttribute("data-src-zh") : img.getAttribute("data-src-en");
+    // Localized gallery & poster images (supports 5-locale data-src-template="{lang}" with zh/en fallback)
+    function resolveLocalizedImgSrc(imgEl) {
+      const tpl = imgEl.getAttribute("data-src-template");
+      if (tpl) {
+        return tpl.replace("{lang}", state.lang || "en");
+      }
+      return meta.shotLang === "zh" ? imgEl.getAttribute("data-src-zh") : imgEl.getAttribute("data-src-en");
+    }
+
+    document.querySelectorAll("img[data-src-template], img[data-src-en][data-src-zh]").forEach(function (img) {
+      const nextSrc = resolveLocalizedImgSrc(img);
       if (nextSrc && img.getAttribute("src") !== nextSrc) {
         img.setAttribute("src", nextSrc);
       }
@@ -716,7 +724,10 @@
       if (lbDialog) lbDialog.classList.remove("is-dossier");
       if (lbStage) lbStage.classList.remove("is-pack");
       if (lbImg && imgEl) {
-        lbImg.src = (meta.shotLang === "zh" ? imgEl.getAttribute("data-src-zh") : imgEl.getAttribute("data-src-en")) || imgEl.src;
+        const tpl = imgEl.getAttribute("data-src-template");
+        lbImg.src = tpl
+          ? tpl.replace("{lang}", state.lang || "en")
+          : ((meta.shotLang === "zh" ? imgEl.getAttribute("data-src-zh") : imgEl.getAttribute("data-src-en")) || imgEl.src);
         lbImg.alt = imgEl.alt || "";
       }
       if (lbTitle && h3) lbTitle.textContent = h3.textContent;
