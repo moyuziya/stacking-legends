@@ -18,6 +18,7 @@
     lang: "en",
     assetPrefix: "./",
     activeTab: "cards",
+    activeReel: "flagship",
     // Audio state — strictly MUTED on initial load (LAUNCH-SITE-AUDIO-01)
     audioPlaying: false,
     sfxEnabled: true,
@@ -643,8 +644,10 @@
       }
     });
 
-    // Localized gameplay preview video (zh-Hans/zh-Hant -> zh; en/ko/ja -> en)
+    // Localized gameplay preview video (supports Multi-Perspective Switcher + zh/en auto-match)
+    syncMainPreviewReel(false);
     document.querySelectorAll("video[data-src-en][data-src-zh]").forEach(function (vid) {
+      if (vid.id === "gameplay-preview-video") return;
       const nextSrc = meta.shotLang === "zh" ? vid.getAttribute("data-src-zh") : vid.getAttribute("data-src-en");
       const nextPoster = meta.shotLang === "zh" ? vid.getAttribute("data-poster-zh") : vid.getAttribute("data-poster-en");
       if (nextPoster && vid.getAttribute("poster") !== nextPoster) {
@@ -936,9 +939,100 @@
   }
 
   /* ========================================================================
-     Gameplay Preview Video Audio Anti-Clash
+     Multi-Perspective Gameplay Preview Theater & Audio Anti-Clash
      ======================================================================== */
+  const REEL_SPECS = {
+    flagship: {
+      stem: "preview",
+      labelKey: "preview.reel.flagship",
+      chips: ["preview.c1", "preview.c2", "preview.c3"]
+    },
+    deepdive: {
+      stem: "deepdive",
+      labelKey: "preview.reel.deepdive",
+      chips: ["preview.dd.c1", "preview.dd.c2", "preview.dd.c3"]
+    },
+    expedition: {
+      stem: "expedition",
+      labelKey: "preview.reel.expedition",
+      chips: ["preview.ex.c1", "preview.ex.c2", "preview.ex.c3"]
+    }
+  };
+
+  function syncMainPreviewReel(shouldPlay) {
+    const vid = document.getElementById("gameplay-preview-video");
+    if (!vid) return;
+    const spec = REEL_SPECS[state.activeReel] || REEL_SPECS.flagship;
+    const meta = getLangMeta(state.lang);
+    const supported5 = { "zh-Hans": "zh-Hans", en: "en", ko: "ko", ja: "ja", "zh-Hant": "zh-Hant" };
+    const localeKey = spec.stem === "preview"
+      ? (supported5[state.lang] || "en")
+      : (meta.shotLang === "zh" ? "zh" : "en");
+    const nextSrc = assetUrl("assets/video/" + spec.stem + "-" + localeKey + ".mp4");
+    const nextPoster = assetUrl("assets/video/" + spec.stem + "-" + localeKey + "-poster.webp");
+
+    if (vid.getAttribute("poster") !== nextPoster) {
+      vid.setAttribute("poster", nextPoster);
+    }
+    if (vid.getAttribute("data-active-src") !== nextSrc) {
+      try { vid.pause(); } catch (_) {}
+      const srcEl = vid.querySelector("source");
+      if (srcEl) {
+        srcEl.setAttribute("src", nextSrc);
+      } else {
+        vid.setAttribute("src", nextSrc);
+      }
+      vid.setAttribute("data-active-src", nextSrc);
+      try { vid.load(); } catch (_) {}
+    }
+
+    const labelEl = document.getElementById("cinema-active-reel-label");
+    if (labelEl) {
+      const txt = t(spec.labelKey);
+      if (txt) labelEl.textContent = txt;
+    }
+    for (let i = 0; i < 3; i++) {
+      const chip = document.getElementById("cinema-chip-" + (i + 1));
+      if (chip) {
+        const ctxt = t(spec.chips[i]);
+        if (ctxt) chip.textContent = ctxt;
+      }
+    }
+
+    document.querySelectorAll(".cinema-reel-tab[data-reel], .cinema-reel-card[data-reel]").forEach(function (el) {
+      const isActive = el.getAttribute("data-reel") === state.activeReel;
+      el.classList.toggle("active", isActive);
+      if (el.getAttribute("role") === "tab") {
+        el.setAttribute("aria-selected", isActive ? "true" : "false");
+      }
+    });
+
+    if (shouldPlay) {
+      try {
+        const p = vid.play();
+        if (p && typeof p.catch === "function") p.catch(function () {});
+      } catch (_) {}
+    }
+  }
+
   function initVideoPreview() {
+    document.querySelectorAll(".cinema-reel-tab[data-reel], .cinema-reel-card[data-reel]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const nextReel = btn.getAttribute("data-reel");
+        if (!nextReel || !REEL_SPECS[nextReel]) return;
+        const fromCard = btn.classList.contains("cinema-reel-card");
+        state.activeReel = nextReel;
+        playSfx("brass");
+        syncMainPreviewReel(fromCard);
+        if (fromCard) {
+          const stage = document.querySelector(".cinema-stage");
+          if (stage && stage.scrollIntoView) {
+            try { stage.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) {}
+          }
+        }
+      });
+    });
+
     const videos = Array.from(document.querySelectorAll("video"));
     if (!videos.length) return;
 
